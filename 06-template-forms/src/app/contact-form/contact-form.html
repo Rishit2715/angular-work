@@ -1,0 +1,62 @@
+ <form (ngSubmit)="onFormSubmit(f)" #f="ngForm">
+  <div class="mb-3">
+    <label for="name" class="form-label">Name</label>
+    <input type="text" class="form-control" id="name" name="name" [(ngModel)]="contactModel.name" required #nameCtrl="ngModel" minlength="3" [class.is-invalid]="nameCtrl.invalid && (nameCtrl.touched || nameCtrl.dirty)">
+    
+      <div *ngIf="nameCtrl.invalid && (nameCtrl.touched || nameCtrl.dirty)">
+    <div *ngIf="nameCtrl.errors?.['required']">Name is required</div>
+    <div *ngIf="nameCtrl.errors?.['minlength']">Name should be minimum 3 characters</div>
+  </div>
+
+
+    </div>
+
+
+
+  <div class="mb-3">
+    <label for="email" class="form-label">Email</label>
+    <input type="email" class="form-control" id="email" name="email" [(ngModel)]="contactModel.email" #emailCtrl="ngModel" required email [class.is-invalid]="emailCtrl.invalid && (emailCtrl.touched || emailCtrl.dirty)">
+    <div *ngIf="emailCtrl.invalid && (emailCtrl.touched || emailCtrl.dirty)">
+      <div *ngIf="emailCtrl.errors?.['required']">Email is required</div>
+      <div *ngIf="emailCtrl.errors?.['email']">Email is not valid</div>
+    </div>
+  </div>
+
+
+  <div class="mb-3">
+    <label for="age" class="form-label">Age</label>
+    <input type="number" class="form-control" id="age" name="age" [(ngModel)]="contactModel.age" required min="1" max="120" #ageCtrl="ngModel" [class.is-invalid]="ageCtrl.invalid && (ageCtrl.touched || ageCtrl.dirty)">
+    <div *ngIf="ageCtrl.invalid && (ageCtrl.touched || ageCtrl.dirty)">
+      <div *ngIf="ageCtrl.errors?.['required']">Age is required</div>
+      <div *ngIf="ageCtrl.errors?.['min']">Age should be at least 1</div>
+      <div *ngIf="ageCtrl.errors?.['max']">Age should be at most 120</div>
+    </div>
+  </div>
+
+
+  <div class="mb-3">
+    <label for="message" class="form-label">Message</label>
+    <textarea rows="3" class="form-control" id="message" name="message" [(ngModel)]="contactModel.message" required  #messageCtrl="ngModel" [class.is-invalid]="messageCtrl.invalid && (messageCtrl.touched || messageCtrl.dirty)"></textarea>
+    <div *ngIf="messageCtrl.invalid && (messageCtrl.touched || messageCtrl.dirty)">
+      <div *ngIf="messageCtrl.errors?.['required']">Message is required</div>
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <input type="checkbox"
+    class="form-check-input"
+    name="agree"
+    [(ngModel)]="contactModel.agree"
+    required
+    #agreeCtrl="ngModel"
+    [class.is-invalid]="agreeCtrl.invalid && (agreeCtrl.touched || agreeCtrl.dirty)"
+    />
+    <label  for="agree" class="form-check-label">I agree to the terms and conditions</label>
+    <div *ngIf="agreeCtrl.invalid && (agreeCtrl.touched || agreeCtrl.dirty)">
+      <div *ngIf="agreeCtrl.errors?.['required']">You must agree before submitting.</div>
+    </div>
+  </div>
+ 
+  <button type="submit" class="btn btn-primary">Submit</button>
+</form>
+ 

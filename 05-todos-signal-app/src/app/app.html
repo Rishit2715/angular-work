@@ -1,0 +1,2 @@
+<app-todo-input (addEmitter)="onAddTodo($event)"></app-todo-input>
+<app-todo-list [todos]="todos()" (toggle)="onToggle($event)" (remove)="onRemove($event)"></app-todo-list>

@@ -1,0 +1,27 @@
+<div class="card shadow-sm mb-3">
+  <div class="card-body">
+    <h5 class="card-title mb-3">Add Todo</h5>
+ 
+    <form (ngSubmit)="onAdd()" class="row g-2" #f="ngForm">
+      <div class="col-sm-9">
+        <input
+          class="form-control"
+          type="text"
+          name="title"
+          [(ngModel)]="title"
+          placeholder="e.g., Buy milk"
+          required
+        />
+      </div>
+      <div class="col-sm-3 d-grid">
+        <button type="submit" class="btn btn-primary" [disabled]="!title.trim()">
+          Add
+        </button>
+      </div>
+    </form>
+ 
+    <div *ngIf="title && !title.trim()" class="form-text text-danger mt-2">
+      Please enter a valid title
+    </div>
+  </div>
+</div>

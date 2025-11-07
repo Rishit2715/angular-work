@@ -1,0 +1,91 @@
+<form [formGroup]="userForm" (ngSubmit)="onSubmit()">
+  <!-- Name -->
+  <div class="mb-3">
+    <label for="name" class="form-label">Name</label>
+    <input type="text" class="form-control" id="name" formControlName="name"
+      [class.is-invalid]="userForm.controls.name.invalid && (userForm.controls.name.dirty || userForm.controls.name.touched)">
+    <div class="invalid-feedback"
+      *ngIf="userForm.controls.name.invalid && (userForm.controls.name.dirty || userForm.controls.name.touched)">
+      <div *ngIf="userForm.controls.name.errors?.['required']">Name is required.</div>
+      <div *ngIf="userForm.controls.name.errors?.['minlength']">Name must be at least 3 characters long.</div>
+      <div *ngIf="userForm.controls.name.errors?.['noDigits']">Name can not contain Digits.</div>
+
+    </div>
+  </div>
+
+  <!-- Email -->
+  <div class="mb-3">
+    <label for="email" class="form-label">Email</label>
+    <input type="email" class="form-control" id="email" formControlName="email"
+      [class.is-invalid]="userForm.controls.email.invalid && (userForm.controls.email.dirty || userForm.controls.email.touched)">
+    <div class="invalid-feedback"
+      *ngIf="userForm.controls.email.invalid && (userForm.controls.email.dirty || userForm.controls.email.touched)">
+      <div *ngIf="userForm.controls.email.errors?.['required']">Email is required.</div>
+      <div *ngIf="userForm.controls.email.errors?.['email']">Invalid email format.</div>
+    </div>
+  </div>
+
+  <!-- Date of Birth -->
+  <div class="mb-3">
+    <label for="date" class="form-label">Date of Birth</label>
+    <input type="date" class="form-control" id="date" formControlName="dob"
+      [class.is-invalid]="userForm.controls.dob.invalid && (userForm.controls.dob.dirty || userForm.controls.dob.touched)">
+    <div class="invalid-feedback"
+      *ngIf="userForm.controls.dob.invalid && (userForm.controls.dob.dirty || userForm.controls.dob.touched)">
+      <div *ngIf="userForm.controls.dob.errors?.['required']">Date of Birth is required.</div>
+      <div *ngIf="userForm.get('dob')?.touched && userForm.get('dob')?.errors?.['minAge'] as minAge">
+        Invalid age. Should be ≥ {{ minAge.requiredAge }} (you are {{ minAge.actualAge ?? '—' }}).
+      </div>
+    </div>
+  </div>
+
+  <!-- Gender -->
+  <div class="mb-3">
+    <label class="form-label">Gender</label>
+    <div class="form-check form-check-inline">
+      <input type="radio" class="form-check-input" id="genderMale" value="male" formControlName="gender">
+      <label for="genderMale" class="form-check-label">Male</label>
+    </div>
+    <div class="form-check form-check-inline">
+      <input type="radio" class="form-check-input" id="genderFemale" value="female" formControlName="gender">
+      <label for="genderFemale" class="form-check-label">Female</label>
+    </div>
+  </div>
+
+  <!-- Highest Education -->
+  <div class="mb-3">
+    <label for="education" class="form-label">Highest Education</label>
+    <select id="education" class="form-select" formControlName="highestEducation"
+      [class.is-invalid]="userForm.controls.highestEducation.invalid && (userForm.controls.highestEducation.dirty || userForm.controls.highestEducation.touched)">
+      <option *ngFor="let e of educations" [value]="e">{{ e }}</option>
+    </select>
+    <div class="invalid-feedback"
+      *ngIf="userForm.controls.highestEducation.invalid && (userForm.controls.highestEducation.dirty || userForm.controls.highestEducation.touched)">
+      Highest Education is required.
+    </div>
+  </div>
+
+  <!-- Skills -->
+  <div class="mb-3">
+    <label class="form-label">Skills</label>
+    <div class="input-group mb-2" *ngFor="let ctrl of skills.controls; let i=index">
+      <input type="text" class="form-control" [formControlName]="i" placeholder="Enter a skill"
+        [class.is-invalid]="ctrl.invalid && (ctrl.dirty || ctrl.touched)">
+
+      <button type="button" class="btn btn-outline-danger" (click)="removeSkill(i)">
+        Remove
+      </button>
+    </div>
+
+    <button type="button" class="btn btn-outline-success btn-sm mt-2" (click)="addSkill()">
+      + Add Skill
+    </button>
+  </div>
+
+  <!-- Buttons -->
+  <div class="mb-3">
+    <button type="submit" class="btn btn-primary" [disabled]="userForm.invalid">Submit</button>
+    <button type="button" class="btn btn-secondary ms-2"
+      (click)="userForm.reset({gender: 'male', highestEducation: 'Graduate'})">Reset</button>
+  </div>
+</form>

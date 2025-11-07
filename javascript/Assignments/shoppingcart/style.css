@@ -1,0 +1,73 @@
+body{
+
+    background-color: #ddd;
+}
+
+.container {
+  padding: 20px;
+  background-color: white;
+  max-width: 1000px;
+  margin: auto;;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.form-section {
+  margin: 20px 0;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+#product, #quantity {
+  padding: 5px;
+  width: 200px;
+}
+
+#add{
+    background-color: blue;
+    color: white;
+}
+
+#edit {
+    background-color: green;
+    color: white;
+}
+
+#remove {
+    background-color: red;
+    color: white;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+th, td {
+  border: 1px solid #ddd;
+  padding: 8px;
+  text-align: center;
+}
+
+th {
+  background-color: #f2f2f2;
+}
+
+button {
+  padding: 5px 10px;
+  cursor: pointer;
+}
+
+.right-date {
+  font-weight: bold;
+}
+
+
+
+

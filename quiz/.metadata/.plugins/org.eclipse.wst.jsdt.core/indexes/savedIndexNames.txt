@@ -1,0 +1,7 @@
+INDEX VERSION 1.4+C:\Users\rishit.rathod\Desktop\training-rishit\quiz\.metadata\.plugins\org.eclipse.wst.jsdt.core\indexes
+656735592.index
+2640355049.index
+580149679.index
+3076411786.index
+1408083812.index
+2166813303.index

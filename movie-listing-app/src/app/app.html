@@ -1,0 +1,65 @@
+<div class="container my-5">
+  <h2 class="text-center mb-4 text-primary">Movie Listing App</h2>
+
+
+
+  <!-- Stats Display -->
+  <div class="row mb-4">
+    <div class="col-12">
+      <div class="card bg-light">
+        <div class="card-body text-center">
+          <h5 class="card-title">Movie Collection Stats</h5>
+          <p class="card-text">
+            <strong>Total Movies:</strong> {{ movieCount() }} |
+            <strong>Selected:</strong> {{ selectedMovieTitle() }}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row justify-content-center mb-4">
+    <div class="col-md-6">
+      <app-add-movie-form></app-add-movie-form>
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- Selected Movie Display -->
+  <div *ngIf="selectedMovie()" class="row justify-content-center mb-4">
+    <div class="col-md-6">
+      <div class="card border-primary shadow-lg">
+        <div class="card-header bg-primary text-white text-center">
+          <h4 class="mb-0">Selected Movie</h4>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-4">
+              <img [src]="selectedMovie()!.movieImgUrl" class="img-fluid rounded" [alt]="selectedMovie()!.title">
+            </div>
+            <div [class]="selectedMovie()?.movieImgUrl ? 'col-md-8' : 'col-12'">
+              <h3 class="text-primary mb-3">{{ selectedMovie()!.title }}</h3>
+              <p class="mb-2"><strong>Year:</strong> {{ selectedMovie()!.year }}</p>
+              <p class="mb-2"><strong>Actors:</strong> {{ selectedMovie()!.actors.join(', ') }}</p>
+              <button class="btn btn-outline-secondary btn-sm mt-2" (click)="clearSelection()">
+                Clear Selection
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div *ngIf="!hasMovies()" class="text-center text-muted">
+        <h4>No movies added yet</h4>
+        <p>Add your first movie using the form above!</p>
+      </div>
+      <app-movie-list [movies]="movies()">
+      </app-movie-list>
+    </div>
+  </div>
+</div>

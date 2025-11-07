@@ -1,0 +1,12 @@
+.card {
+  border-radius: 10px;
+}
+
+.btn-success {
+  background-color: #198754;
+  border: none;
+}
+
+.btn-success:hover {
+  background-color: #157347;
+}
